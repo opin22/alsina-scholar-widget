@@ -1,12 +1,12 @@
 {
-  "citations": 543,
-  "citations_since": 532,
+  "citations": 544,
+  "citations_since": 533,
   "hindex": 13,
   "i10index": 18,
   "sinta_rank": "Sinta 2",
   "sinta_impact": 0.714286,
   "scopus_citedness": 3,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "years": [
     {
       "y": 2020,
@@ -34,7 +34,7 @@
     },
     {
       "y": 2026,
-      "c": 216
+      "c": 217
     }
   ]
 }
