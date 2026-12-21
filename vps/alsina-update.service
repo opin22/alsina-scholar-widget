@@ -1,0 +1,18 @@
+[Unit]
+Description=Alsina Scholar widget data updater
+Documentation=https://github.com/opin22/alsina-scholar-widget
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=%h/alsina
+ExecStart=%h/alsina/update.sh
+# Jangan pernah prompt (tak ada TTY saat dijalankan timer)
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=GIT_ASKPASS=/bin/true
+# Beri waktu cukup untuk scrape (Scholar kadang lambat) + 2x push
+TimeoutStartSec=600
+StandardOutput=append:%h/alsina/update.log
+StandardError=append:%h/alsina/update.log
