@@ -7,12 +7,16 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 User=ubuntu
-WorkingDirectory=%h/alsina
-ExecStart=%h/alsina/update.sh
-# Jangan pernah prompt (tak ada TTY saat dijalankan timer)
+WorkingDirectory=/home/ubuntu/alsina
+ExecStart=/home/ubuntu/alsina/update.sh
+# Jangan pernah prompt (tidak ada TTY saat dijalankan timer)
 Environment=GIT_TERMINAL_PROMPT=0
 Environment=GIT_ASKPASS=/bin/true
+Environment=HOME=/home/ubuntu
 # Beri waktu cukup untuk scrape (Scholar kadang lambat) + 2x push
 TimeoutStartSec=600
-StandardOutput=append:%h/alsina/update.log
-StandardError=append:%h/alsina/update.log
+# PENTING: %h TIDAK diekspansi di direktif StandardOutput/StandardError
+# (error: "Failed to set up standard output: No such file or directory").
+# Harus pakai path absolut.
+StandardOutput=append:/home/ubuntu/alsina/update.log
+StandardError=append:/home/ubuntu/alsina/update.log
